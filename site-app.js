@@ -1,0 +1,60 @@
+document.querySelectorAll(".deck").forEach((deck) => {
+  const slides = [...deck.querySelectorAll(".slide")];
+  const counter = deck.querySelector(".ct");
+  const viewer = deck.querySelector(".viewer");
+  const previous = deck.querySelector(".prev");
+  const next = deck.querySelector(".next");
+
+  if (!slides.length || !counter || !viewer || !previous || !next) return;
+
+  let activeIndex = slides.findIndex((slide) => slide.classList.contains("on"));
+  if (activeIndex < 0) activeIndex = 0;
+
+  const showSlide = (nextIndex) => {
+    slides[activeIndex].classList.remove("on");
+    activeIndex = (nextIndex + slides.length) % slides.length;
+    slides[activeIndex].classList.add("on");
+    counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+  };
+
+  previous.addEventListener("click", () => showSlide(activeIndex - 1));
+  next.addEventListener("click", () => showSlide(activeIndex + 1));
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showSlide(activeIndex + 1);
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showSlide(activeIndex - 1);
+    }
+  });
+});
+
+const serviceSelect = document.getElementById("service");
+document.querySelectorAll("[data-service]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!serviceSelect) return;
+    serviceSelect.value = button.dataset.service;
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    window.setTimeout(() => document.getElementById("name")?.focus({ preventScroll: true }), 500);
+  });
+});
+
+const form = document.getElementById("f");
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const service = serviceSelect.value;
+    const preferredTime = document.getElementById("when").value.trim();
+    const message = `Hi Yuvan, I’d like to book: ${service}.\nName: ${name}\nPhone: ${phone}\nPreferred time: ${preferredTime}`;
+
+    document.getElementById("okmsg").textContent = `Thanks, ${name}. Your request is ready. Send it on WhatsApp to confirm your preferred slot.`;
+    document.getElementById("okwa").href = `https://wa.me/918878672999?text=${encodeURIComponent(message)}`;
+    document.getElementById("ok").classList.add("show");
+    document.getElementById("ok").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
