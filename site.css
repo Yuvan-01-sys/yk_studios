@@ -35,7 +35,7 @@ main{flex:1}.page-intro{padding:clamp(52px,8vw,96px) 0 32px}.eyebrow,.kicker{fon
 .home-copy .lead{margin:22px 0 0}
 .home-hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .home-hero-art{margin:0;padding:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 22px 56px rgba(37,41,35,.09)}
-.home-hero-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--ink)}
+.home-hero-art img{display:block;width:100%;height:auto;aspect-ratio:1213/1296;object-fit:contain;background:var(--ink)}
 .home-hero-art figcaption{display:flex;justify-content:space-between;gap:12px;padding:13px 5px 2px;color:var(--muted);font-size:.78rem}
 .home-studio{padding:clamp(56px,8vw,100px) 0;background:var(--paper)}
 .home-studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(28px,6vw,84px)}
@@ -51,4 +51,4 @@ main{flex:1}.page-intro{padding:clamp(52px,8vw,96px) 0 32px}.eyebrow,.kicker{fon
 .home-contact p{margin:14px 0 0;color:var(--panel)}
 .home-contact .btn{flex:none;background:var(--panel);border-color:var(--panel);color:var(--ink)}
 @media(max-width:900px){.home-hero .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}.home-copy h1{font-size:clamp(3rem,6vw,4.3rem)}}
-@media(max-width:600px){.home-hero{padding:42px 0 54px}.home-hero .wrap{grid-template-columns:1fr;gap:30px}.home-copy h1{max-width:11ch;font-size:clamp(3.1rem,13vw,4.4rem)}.home-hero-art img{aspect-ratio:16/9}.home-hero-art figcaption{font-size:.7rem}.home-studio .wrap{grid-template-columns:1fr;gap:22px}.home-contact .wrap{align-items:flex-start;flex-direction:column}.home-contact h2{font-size:clamp(2rem,9vw,3rem)}}
+@media(max-width:600px){.home-hero{padding:42px 0 54px}.home-hero .wrap{grid-template-columns:1fr;gap:30px}.home-copy h1{max-width:11ch;font-size:clamp(3.1rem,13vw,4.4rem)}.home-hero-art img{aspect-ratio:1213/1296}.home-hero-art figcaption{font-size:.7rem}.home-studio .wrap{grid-template-columns:1fr;gap:22px}.home-contact .wrap{align-items:flex-start;flex-direction:column}.home-contact h2{font-size:clamp(2rem,9vw,3rem)}}
