@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f0e9">
-  <meta name="description" content="Thoughtful creative work by Yuvan Kolli in Hyderabad.">
+  <meta name="description" content="Creative presentation design and video editing that make every message more engaging and memorable, by YK Studios in Hyderabad.">
   <link rel="canonical" href="https://yk-studios-github.vercel.app/">
   <title>YK Studios | Yuvan Kolli</title>
   <style>
@@ -44,7 +44,11 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
   <link rel="preload" href="/site-multipage.css" as="style">
   <link rel="stylesheet" href="/site-multipage.css" media="print" data-deferred-stylesheet>
   <noscript><link rel="stylesheet" href="/site-multipage.css"></noscript>
+  <link rel="preload" href="/site-interactive.css" as="style">
+  <link rel="stylesheet" href="/site-interactive.css" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site-interactive.css"></noscript>
   <script src="/site-app.js" defer></script>
+  <script src="/project-assistant.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -67,9 +71,8 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
           <div class="wrap">
             <div class="home-copy">
               <span class="eyebrow">Creative studio by Yuvan Kolli · Hyderabad</span>
-              <h1>Ideas worth sharing, <em>beautifully told.</em></h1>
-              <p class="lead">We design impactful presentations and edit engaging videos that help your ideas stand out.
-I bring ideas to life through thoughtful creative work, clear storytelling and attention to detail.</p>
+              <h1>Creative presentation design and video editing that make every message more <em>engaging and memorable.</em></h1>
+              <p class="lead">Thoughtful storytelling, careful design and considered editing — shaped around your audience and your message.</p>
               <div class="ctas">
                 <a class="btn" href="/work.html">See my work</a>
                 <a class="btn ghost" href="https://wa.me/918878672999" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
@@ -82,6 +85,43 @@ I bring ideas to life through thoughtful creative work, clear storytelling and a
               </picture>
               <figcaption><span>Creative work, from edit to final frame.</span><span>YK Studios · Hyderabad</span></figcaption>
             </figure>
+          </div>
+        </section>
+        <section class="process-journey" id="process">
+          <div class="wrap">
+            <div class="process-heading">
+              <span class="eyebrow">A thoughtful process</span>
+              <h2>From Idea to Impact</h2>
+              <p class="lead">Every great project starts with an idea. Here&apos;s how we turn yours into something meaningful.</p>
+            </div>
+            <div class="process-service-switch" role="group" aria-label="Choose a service to explore the process">
+              <button class="process-service is-selected" type="button" data-process-service="presentation" aria-pressed="true">Presentation Design</button>
+              <button class="process-service" type="button" data-process-service="video" aria-pressed="false">Video Editing</button>
+            </div>
+            <p class="process-service-summary" data-process-summary aria-live="polite">A clear story, thoughtful slide structure and a polished deck designed around your message.</p>
+            <ol class="process-stages" data-active-stage="1">
+              <li class="process-stage is-active" data-process-stage="1">
+                <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2M8.5 10.8h4.6m-2.3-2.3v4.6"/></svg></span>
+                <div class="process-stage-copy"><span class="process-stage-label">Discovery</span><p data-presentation="Understand your message, audience, goals and expectations." data-video="Understand your story, audience, goals, platform and source footage.">Understand your message, audience, goals and expectations.</p></div>
+              </li>
+              <li class="process-stage" data-process-stage="2">
+                <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4zM8 9h8M8 12.5h5M8 16h3"/><path d="m16 16 2.5 2.5L22 15"/></svg></span>
+                <div class="process-stage-copy"><span class="process-stage-label">Planning</span><p data-presentation="Shape the deck narrative, structure, visual direction and project strategy." data-video="Map the edit, pacing, visual direction and delivery requirements.">Shape the deck narrative, structure, visual direction and project strategy.</p></div>
+              </li>
+              <li class="process-stage" data-process-stage="3">
+                <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5 4 4M4 20l3.6-.8L19.5 7.3a2.8 2.8 0 0 0-4-4L3.6 15.2 4 20Z"/><path d="M12 20h8"/></svg></span>
+                <div class="process-stage-copy"><span class="process-stage-label">Creation</span><p data-presentation="Design clear, cohesive slides with considered type, imagery and hierarchy." data-video="Edit with thoughtful pacing, sound, titles and transitions.">Design clear, cohesive slides with considered type, imagery and hierarchy.</p></div>
+              </li>
+              <li class="process-stage" data-process-stage="4">
+                <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14 8l4.5 2-4.5 2L12 16.5 10 12l-4.5-2L10 8l2-4.5Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span>
+                <div class="process-stage-copy"><span class="process-stage-label">Refinement</span><p data-presentation="Review the work, gather your feedback and make the requested revisions." data-video="Review the cut together and apply your requested revisions.">Review the work, gather your feedback and make the requested revisions.</p></div>
+              </li>
+              <li class="process-stage" data-process-stage="5">
+                <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4 17v3.5h16V17"/></svg></span>
+                <div class="process-stage-copy"><span class="process-stage-label">Delivery</span><p data-presentation="Deliver the finished presentation in your agreed format." data-video="Deliver the final video in the agreed format, ready to share.">Deliver the finished presentation in your agreed format.</p></div>
+              </li>
+            </ol>
+            <div class="process-cta"><a class="btn ghost" href="/presentations.html">Explore presentation work</a><a class="btn ghost" href="/work.html">Explore video work</a></div>
           </div>
         </section>
         <section class="home-studio">
@@ -114,5 +154,6 @@ I bring ideas to life through thoughtful creative work, clear storytelling and a
 </footer>
   </div>
   <nav class="side-page-nav" aria-label="Portfolio page navigation"><a href="/about.html" aria-label="Next page: About" title="Next: About">›</a></nav>
+  <project-assistant></project-assistant>
 </body>
 </html>
