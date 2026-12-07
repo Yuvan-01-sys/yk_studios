@@ -1,3 +1,15 @@
+document.querySelectorAll("link[data-deferred-stylesheet]").forEach((stylesheet) => {
+  const enableStylesheet = () => {
+    stylesheet.media = "all";
+  };
+
+  if (stylesheet.sheet?.cssRules.length) {
+    enableStylesheet();
+  } else {
+    stylesheet.addEventListener("load", enableStylesheet, { once: true });
+  }
+});
+
 document.querySelectorAll(".deck").forEach((deck) => {
   const slides = [...deck.querySelectorAll(".slide")];
   const counter = deck.querySelector(".ct");
