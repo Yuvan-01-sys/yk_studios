@@ -5,11 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f0e9">
   <meta name="description" content="Thoughtful creative work by Yuvan Kolli in Hyderabad.">
+  <link rel="canonical" href="https://yk-studios-github.vercel.app/">
   <title>YK Studios | Yuvan Kolli</title>
+  <style>
+:root{--paper:#f3f0e9;--panel:#fffdf8;--ink:#252923;--muted:#5e675f;--accent:#76552f;--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.page-shell{min-height:100vh;display:flex;flex-direction:column}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(250,248,242,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(37,41,35,.14)}
+.nav-wrap,.content-wrap,.footer-wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.nav-wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wordmark{font:800 1.1rem var(--sans);letter-spacing:-.055em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand-logo{display:block;width:38px;height:38px;object-fit:cover;border-radius:50%}
+.primary-nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+.primary-nav a,.page-menu summary{display:flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700;text-decoration:none;color:var(--muted)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:12px 21px;border-radius:999px;background:#684822;color:#fffdf8;text-decoration:none;font-weight:800}
+main{flex:1}
+.content-wrap section{padding:64px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1.08;margin:0}
+h1{font-size:clamp(2.8rem,7vw,5.8rem);max-width:13ch}
+h2{font-size:clamp(2rem,4.4vw,3.5rem)}
+.content-wrap .lead{margin:0 0 32px;color:var(--muted)}
+.home-hero{padding:clamp(48px,7vw,96px) 0;background:var(--paper)}
+.home-hero .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(32px,6vw,84px)}
+.home-copy h1{max-width:10ch;font-size:clamp(3.4rem,6vw,5.5rem);text-wrap:balance}
+.home-hero-art{min-width:0;margin:0;padding:10px;background:var(--panel);border:1px solid rgba(37,41,35,.14)}
+.home-hero-art img{display:block;width:100%;height:auto;aspect-ratio:1213/1296;object-fit:contain}
+@media(max-width:900px){.primary-nav{display:none}.nav-wrap{height:68px}.home-hero .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}.home-copy h1{font-size:clamp(3rem,6vw,4.3rem)}}
+@media(max-width:600px){.nav-wrap,.content-wrap,.footer-wrap{width:calc(100% - 32px)}.home-hero .wrap{grid-template-columns:1fr;gap:30px}.home-copy h1{max-width:11ch;font-size:clamp(3.1rem,13vw,4.4rem)}}
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/site.css">
-  <link rel="stylesheet" href="/site-multipage.css">
+  <link rel="preload" href="/site.css" as="style">
+  <link rel="stylesheet" href="/site.css" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site.css"></noscript>
+  <link rel="preload" href="/site-multipage.css" as="style">
+  <link rel="stylesheet" href="/site-multipage.css" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site-multipage.css"></noscript>
   <script src="/site-app.js" defer></script>
 </head>
 <body>
@@ -42,7 +76,10 @@ I bring ideas to life through thoughtful creative work, clear storytelling and a
               </div>
             </div>
             <figure class="home-hero-art">
-              <img src="/assets/yk-studios-ideas-into-impact.png" alt="YK Studios promotional poster introducing video editing and presentation design, with project examples and studio contact details." width="1213" height="1296" fetchpriority="high">
+              <picture>
+                <source type="image/webp" srcset="/assets/yk-studios-ideas-into-impact-480.webp 480w, /assets/yk-studios-ideas-into-impact-768.webp 768w, /assets/yk-studios-ideas-into-impact-1213.webp 1213w" sizes="(max-width: 600px) calc(100vw - 92px), (max-width: 900px) 50vw, 55vw">
+                <img src="/assets/yk-studios-ideas-into-impact.png" alt="YK Studios promotional poster introducing video editing and presentation design, with project examples and studio contact details." width="1213" height="1296" fetchpriority="high" decoding="async">
+              </picture>
               <figcaption><span>Creative work, from edit to final frame.</span><span>YK Studios · Hyderabad</span></figcaption>
             </figure>
           </div>
@@ -63,7 +100,7 @@ I bring ideas to life through thoughtful creative work, clear storytelling and a
     </main>
     <nav class="page-controls" aria-label="Portfolio pages">
   <div class="controls-inner">
-    <div class="page-progress"><span>Home · 1 of 5</span><span class="progress-track" role="progressbar" aria-label="Portfolio page progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span class="progress-fill" style="width:20%"></span></span></div>
+    <div class="page-progress"><span>Home · 1 of 5</span><span class="progress-track" role="progressbar" aria-label="Portfolio page progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span class="progress-fill"></span></span></div>
     <div class="page-step"><a href="/about.html" aria-label="Next page: About" title="Next: About">›</a></div>
   </div>
 </nav>
