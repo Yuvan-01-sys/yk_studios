@@ -43,7 +43,11 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
   <link rel="preload" href="/site-multipage.css" as="style">
   <link rel="stylesheet" href="/site-multipage.css" media="print" data-deferred-stylesheet>
   <noscript><link rel="stylesheet" href="/site-multipage.css"></noscript>
+  <link rel="preload" href="/site-interactive.css" as="style">
+  <link rel="stylesheet" href="/site-interactive.css" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site-interactive.css"></noscript>
   <script src="/site-app.js" defer></script>
+  <script src="/project-assistant.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -90,5 +94,6 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
     </footer>
   </div>
   <nav class="side-page-nav" aria-label="Portfolio page navigation"><a href="/" aria-label="Previous page: Home" title="Previous: Home">‹</a><a href="/presentations.html" aria-label="Next page: Presentations" title="Next: Presentations">›</a></nav>
+  <project-assistant></project-assistant>
 </body>
 </html>

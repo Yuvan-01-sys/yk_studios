@@ -43,7 +43,12 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
   <link rel="preload" href="/site-multipage.css" as="style">
   <link rel="stylesheet" href="/site-multipage.css" media="print" data-deferred-stylesheet>
   <noscript><link rel="stylesheet" href="/site-multipage.css"></noscript>
+  <link rel="preload" href="/site-interactive.css" as="style">
+  <link rel="stylesheet" href="/site-interactive.css" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site-interactive.css"></noscript>
   <script src="/site-app.js" defer></script>
+  <script src="/project-assistant.js" defer></script>
+  <script type="module" src="/assets/presentation-viewer.bundle.js"></script>
 </head>
 <body>
   <div class="page-shell">
@@ -64,12 +69,15 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
       <div class="content-wrap"><section class="work pres" id="presentations">
  <div class="wrap">
   <h2>My Presentation Work</h2>
-  <p class="lead">Slide decks designed to be clear, calm and easy to present. Flip through the preview, or open the full presentation.</p>
+  <p class="lead">Explore each presentation in a smooth flipbook, then download the original PDF whenever you need it.</p>
   <div class="decks">
    <article class="pcard deck" aria-label="The Future of Sustainable Fashion presentation">
     <div class="pv">
-     <div class="viewer" tabindex="0" aria-label="Presentation preview, use left and right arrow keys to change slides"><div class="slide img on"><img src="assets/a74a649c7446115b.jpg" alt="Title slide: The Future of Sustainable Fashion" width="1200" height="675"></div><div class="slide img"><img src="assets/1a5406c4f1f7ffe9.jpg" alt="Sustainable garment industry market statistics" width="1200" height="675"></div><div class="slide img"><img src="assets/62acf732663b5df4.jpg" alt="SWOT analysis of sustainable fashion" width="1200" height="675"></div><div class="slide img"><img src="assets/f18c32246c6b7d41.jpg" alt="Sustainable Growth: research, design and launch" width="1200" height="675"></div><div class="slide img"><img src="assets/6a03b55a9647b9ec.jpg" alt="Conclusion and thank you" width="1200" height="675"></div></div>
-     <div class="ctl"><button class="prev" aria-label="Previous slide">&lsaquo;</button><span class="ct" aria-live="polite">1 / 5</span><button class="next" aria-label="Next slide">&rsaquo;</button></div>
+     <button class="presentation-cover" type="button" data-pdf-cover data-open-presentation data-pdf="/assets/future-fashion.pdf" data-title="The Future of Sustainable Fashion" aria-label="Open The Future of Sustainable Fashion in the flipbook viewer">
+      <canvas data-cover-pdf="/assets/future-fashion.pdf" aria-hidden="true"></canvas>
+      <span class="presentation-cover-status" data-cover-status role="status" aria-live="polite">Preparing cover preview…</span>
+      <span class="presentation-cover-overlay"><span>Original PDF cover</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
+     </button>
     </div>
     <div class="info">
      <span class="kicker">Business presentation</span>
@@ -77,16 +85,19 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
      <p>A business growth strategy deck covering market statistics, a SWOT analysis, a three-step growth plan and a closing summary.</p>
      <div class="chips"><span class="chip">5 slides</span><span class="chip">PDF</span><span class="chip">Business growth strategy</span></div>
      <div class="btnrow">
-      <a class="btn" href="assets/future-fashion.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>View Presentation</a>
-      <a class="btn ghost" href="assets/future-fashion.pdf" download="The_Future_of_Sustainable_Fashion.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PDF</a>
+      <button class="btn" type="button" data-open-presentation data-pdf="/assets/future-fashion.pdf" data-title="The Future of Sustainable Fashion">Open flipbook</button>
+      <a class="btn ghost" href="/assets/future-fashion.pdf" target="_blank" rel="noopener noreferrer">Open original PDF</a>
+      <a class="btn ghost" href="/assets/future-fashion.pdf" download="The_Future_of_Sustainable_Fashion.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PDF</a>
      </div>
     </div>
    </article>
   <article class="pcard deck" aria-label="Financial Statement Analysis presentation">
    <div class="pv">
-    <div class="report-preview">
-     <iframe src="https://www.canva.com/design/DAHcwaD3lUA/JZS6WGyobQ63aK8_OR7Wew/view?embed" title="Financial Accounting Report presentation by Yuvan Kolli" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen"></iframe>
-    </div>
+    <button class="presentation-cover" type="button" data-pdf-cover data-open-presentation data-pdf="/assets/financial-accounting-report.pdf" data-title="Financial Statement Analysis: Samsung Electronics" aria-label="Open Financial Statement Analysis in the flipbook viewer">
+     <canvas data-cover-pdf="/assets/financial-accounting-report.pdf" aria-hidden="true"></canvas>
+     <span class="presentation-cover-status" data-cover-status role="status" aria-live="polite">Preparing cover preview…</span>
+     <span class="presentation-cover-overlay"><span>Original PDF cover</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
+    </button>
    </div>
    <div class="info">
     <span class="kicker">Financial analysis</span>
@@ -94,8 +105,9 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
     <p>A 22-page review of Samsung Electronics&apos; liquidity, solvency, efficiency, profitability, valuation, governance and sustainability from 2021–2025.</p>
     <div class="chips"><span class="chip">22 pages</span><span class="chip">PDF</span><span class="chip">Financial accounting</span></div>
     <div class="btnrow">
-     <a class="btn" href="https://www.canva.com/design/DAHcwaD3lUA/JZS6WGyobQ63aK8_OR7Wew/view?utm_content=DAHcwaD3lUA&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>View on Canva</a>
-     <a class="btn ghost" href="assets/financial-accounting-report.pdf" download="Samsung_Electronics_Financial_Statement_Analysis_2021-2025.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PDF</a>
+     <button class="btn" type="button" data-open-presentation data-pdf="/assets/financial-accounting-report.pdf" data-title="Financial Statement Analysis: Samsung Electronics">Open flipbook</button>
+     <a class="btn ghost" href="/assets/financial-accounting-report.pdf" target="_blank" rel="noopener noreferrer">Open original PDF</a>
+     <a class="btn ghost" href="/assets/financial-accounting-report.pdf" download="Samsung_Electronics_Financial_Statement_Analysis_2021-2025.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PDF</a>
     </div>
    </div>
   </article>
@@ -120,5 +132,30 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
 </footer>
   </div>
   <nav class="side-page-nav" aria-label="Portfolio page navigation"><a href="/about.html" aria-label="Previous page: About" title="Previous: About">‹</a><a href="/work.html" aria-label="Next page: Video Work" title="Next: Video Work">›</a></nav>
+  <project-assistant></project-assistant>
+  <dialog class="flipbook-dialog" aria-labelledby="flipbook-heading">
+    <div class="flipbook-frame">
+      <header class="flipbook-header">
+        <div class="flipbook-title-wrap"><span class="eyebrow">Original PDF · Interactive preview</span><h2 id="flipbook-heading" data-flipbook-title>Presentation</h2></div>
+        <button class="flipbook-close" type="button" data-flipbook-close aria-label="Close presentation viewer">&times;</button>
+      </header>
+      <div class="flipbook-tools" role="toolbar" aria-label="Presentation controls">
+        <button class="flipbook-nav-button" type="button" data-flipbook-previous aria-label="Previous page" disabled>‹ <span class="flipbook-tool-label">Previous</span></button>
+        <span class="flipbook-page-count" data-flipbook-page-count aria-live="polite">—</span>
+        <button class="flipbook-nav-button" type="button" data-flipbook-next aria-label="Next page" disabled><span class="flipbook-tool-label">Next</span> ›</button>
+        <button class="flipbook-tool" type="button" data-flipbook-zoom-out aria-label="Zoom out" disabled>−</button>
+        <button class="flipbook-tool" type="button" data-flipbook-zoom-reset aria-label="Reset zoom">100%</button>
+        <button class="flipbook-tool" type="button" data-flipbook-zoom-in aria-label="Zoom in" disabled>+</button>
+        <button class="flipbook-tool" type="button" data-flipbook-fullscreen aria-label="Toggle fullscreen" aria-pressed="false"><span class="flipbook-tool-label">Fullscreen</span></button>
+        <a class="flipbook-tool" data-flipbook-download href="#" download>Download PDF</a>
+      </div>
+      <div class="flipbook-stage">
+        <div class="flipbook-book zoom-100" aria-label="Presentation pages"></div>
+        <div class="flipbook-status" role="status" aria-live="polite"><span class="flipbook-spinner" aria-hidden="true"></span><span>Opening original PDF…</span></div>
+        <div class="flipbook-error" role="alert" hidden><h3>Presentation preview unavailable</h3><p data-flipbook-error-message></p><a class="btn" data-flipbook-fallback href="#">Open original PDF</a></div>
+      </div>
+      <nav class="flipbook-thumbnails" aria-label="Presentation page thumbnails"></nav>
+    </div>
+  </dialog>
 </body>
 </html>

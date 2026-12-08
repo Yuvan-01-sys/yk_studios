@@ -43,7 +43,11 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
   <link rel="preload" href="/site-multipage.css" as="style">
   <link rel="stylesheet" href="/site-multipage.css" media="print" data-deferred-stylesheet>
   <noscript><link rel="stylesheet" href="/site-multipage.css"></noscript>
+  <link rel="preload" href="/site-interactive.css" as="style">
+  <link rel="stylesheet" href="/site-interactive.css" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site-interactive.css"></noscript>
   <script src="/site-app.js" defer></script>
+  <script src="/project-assistant.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -85,13 +89,10 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
  </section>
 <section class="process" id="how-it-works">
  <div class="wrap">
-  <h2>How It Works</h2>
-  <div class="process-list">
-   <article class="process-step"><b>Send an inquiry</b><p>Client shares their requirements.</p></article>
-   <article class="process-step"><b>Discuss the project</b><p>Agree on scope, price and deadline.</p></article>
-   <article class="process-step"><b>Design and creation</b><p>We work on the video or presentation.</p></article>
-   <article class="process-step"><b>Delivery</b><p>Client receives the final project.</p></article>
-  </div>
+  <span class="eyebrow">A thoughtful process</span>
+  <h2>From Idea to Impact</h2>
+  <p class="lead">Every great project starts with an idea. Here&apos;s how we turn yours into something meaningful.</p>
+  <a class="btn ghost" href="/#process">Explore the five-stage process</a>
  </div>
 </section>
 <section class="contact" id="contact">
@@ -109,6 +110,8 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
       <option value="">Choose a service</option>
       <option>Presentation Design</option>
       <option>Video Editing</option>
+      <option>Both Services</option>
+      <option>Not Sure Yet</option>
      </select>
     </label>
     <label>Preferred day / time<input id="when" required placeholder="e.g. Saturday, 6 PM"></label>
@@ -135,5 +138,6 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
 </footer>
   </div>
   <nav class="side-page-nav" aria-label="Portfolio page navigation"><a href="/work.html" aria-label="Previous page: Video Work" title="Previous: Video Work">‹</a></nav>
+  <project-assistant></project-assistant>
 </body>
 </html>

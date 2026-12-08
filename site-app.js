@@ -43,6 +43,9 @@ document.querySelectorAll(".deck").forEach((deck) => {
   });
 });
 
+const buildInquiryWhatsAppUrl = (message) => `https://wa.me/918878672999?text=${encodeURIComponent(message)}`;
+window.buildInquiryWhatsAppUrl = buildInquiryWhatsAppUrl;
+
 const serviceSelect = document.getElementById("service");
 document.querySelectorAll("[data-service]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -65,8 +68,34 @@ if (form) {
     const message = `Hi Yuvan, I’d like to book: ${service}.\nName: ${name}\nPhone: ${phone}\nPreferred time: ${preferredTime}`;
 
     document.getElementById("okmsg").textContent = `Thanks, ${name}. Your request is ready. Send it on WhatsApp to confirm your preferred slot.`;
-    document.getElementById("okwa").href = `https://wa.me/918878672999?text=${encodeURIComponent(message)}`;
+    document.getElementById("okwa").href = buildInquiryWhatsAppUrl(message);
     document.getElementById("ok").classList.add("show");
     document.getElementById("ok").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
+}
+
+const processTimeline = document.querySelector(".process-stages");
+if (processTimeline) {
+  const processDescriptions = [...processTimeline.querySelectorAll("[data-presentation]")];
+  const processSummary = document.querySelector("[data-process-summary]");
+  const serviceSummaries = {
+    presentation: "A clear story, thoughtful slide structure and a polished deck designed around your message.",
+    video: "A considered edit with purposeful pacing, polished sound and a clear story across every frame.",
+  };
+
+  document.querySelectorAll("[data-process-service]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedService = button.dataset.processService;
+      document.querySelectorAll("[data-process-service]").forEach((option) => {
+        const isSelected = option === button;
+        option.classList.toggle("is-selected", isSelected);
+        option.setAttribute("aria-pressed", String(isSelected));
+      });
+      processDescriptions.forEach((description) => {
+        description.textContent = description.dataset[selectedService];
+      });
+      processSummary.textContent = serviceSummaries[selectedService];
+    });
+  });
+
 }

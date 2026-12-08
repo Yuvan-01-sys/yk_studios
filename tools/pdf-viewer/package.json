@@ -1,0 +1,13 @@
+{
+  "name": "yk-studios-pdf-viewer-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "esbuild src/presentation-viewer.js --bundle --format=esm --target=es2022 --legal-comments=inline --outfile=../../assets/presentation-viewer.bundle.js && node -e \"const fs=require('node:fs'); const path='../../assets/presentation-viewer.bundle.js'; fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace(/ +$/gm,''));\""
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "page-flip": "2.0.7",
+    "pdfjs-dist": "6.5.438"
+  }
+}
