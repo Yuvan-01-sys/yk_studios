@@ -39,11 +39,9 @@ process-journey {
   color: var(--ink);
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .process-service:hover {
-  transform: translateY(-1px);
   border-color: var(--accent);
 }
 
@@ -70,32 +68,17 @@ process-journey {
   list-style: none;
 }
 
-.process-stages::before,
-.process-stages::after {
+.process-stages::before {
   position: absolute;
   z-index: 0;
   top: 22px;
   left: 10%;
+  right: 10%;
   height: 1px;
+  background: var(--line);
   content: "";
   pointer-events: none;
 }
-
-.process-stages::before {
-  right: 10%;
-  background: var(--line);
-}
-
-.process-stages::after {
-  width: 0;
-  background: var(--accent);
-  transition: width 360ms ease;
-}
-
-.process-stages[data-active-stage="2"]::after { width: 20%; }
-.process-stages[data-active-stage="3"]::after { width: 40%; }
-.process-stages[data-active-stage="4"]::after { width: 60%; }
-.process-stages[data-active-stage="5"]::after { width: 80%; }
 
 .process-stage {
   position: relative;
@@ -104,17 +87,6 @@ process-journey {
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  transition: opacity 360ms ease, transform 360ms ease;
-}
-
-.process-stages[data-reveal-ready="true"] .process-stage {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.process-stages[data-reveal-ready="true"] .process-stage.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .process-icon {
@@ -127,23 +99,11 @@ process-journey {
   border-radius: 50%;
   background: var(--paper);
   color: var(--muted);
-  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease, transform 220ms ease;
 }
 
 .process-icon svg {
   width: 21px;
   height: 21px;
-}
-
-.process-stage.is-active .process-icon,
-.process-stage.is-complete .process-icon {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--panel);
-}
-
-.process-stage:hover .process-icon {
-  transform: translateY(-2px);
 }
 
 .process-stage-copy {
@@ -970,8 +930,7 @@ process-journey {
     padding-left: 0;
   }
 
-  .process-stages::before,
-  .process-stages::after {
+  .process-stages::before {
     top: 22px;
     left: 22px;
     width: 1px;
@@ -979,17 +938,6 @@ process-journey {
     right: auto;
     bottom: 22px;
   }
-
-  .process-stages::after {
-    bottom: auto;
-    height: 0;
-    transition: height 360ms ease;
-  }
-
-  .process-stages[data-active-stage="2"]::after { height: 20%; }
-  .process-stages[data-active-stage="3"]::after { height: 40%; }
-  .process-stages[data-active-stage="4"]::after { height: 60%; }
-  .process-stages[data-active-stage="5"]::after { height: 80%; }
 
   .process-stage {
     min-height: 110px;
@@ -1129,10 +1077,6 @@ process-journey {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .process-service,
-  .process-stages::after,
-  .process-stage,
-  .process-icon,
   .project-assistant-launch,
   .project-assistant-progress > span,
   .project-assistant-choice,
