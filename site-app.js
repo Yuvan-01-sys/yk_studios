@@ -105,20 +105,29 @@ if (processTimeline) {
       entries.forEach((entry) => {
         if (entry.isIntersecting) entry.target.classList.add("is-visible");
       });
-      const visibleStages = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((first, second) => second.intersectionRatio - first.intersectionRatio);
-      if (!visibleStages.length) return;
-
-      const activeStage = Number(visibleStages[0].target.dataset.processStage);
-      processTimeline.dataset.activeStage = String(activeStage);
-      stages.forEach((stage) => {
-        const stageNumber = Number(stage.dataset.processStage);
-        stage.classList.toggle("is-active", stageNumber === activeStage);
-        stage.classList.toggle("is-complete", stageNumber < activeStage);
-      });
     }, { rootMargin: "-15% 0px -25% 0px", threshold: [0.15, 0.5, 0.85] });
 
     stages.forEach((stage) => stageObserver.observe(stage));
+
+    let progressFrame = 0;
+    const updateProgress = () => {
+      progressFrame = 0;
+      const timelineBounds = processTimeline.getBoundingClientRect();
+      const timelineProgress = Math.min(1, Math.max(0,
+        (window.innerHeight - timelineBounds.top) / (window.innerHeight + timelineBounds.height),
+      ));
+      const activeStage = 1 + Math.round(timelineProgress * (stages.length - 1));
+      processTimeline.dataset.activeStage = String(activeStage);
+      stages.forEach((stage, index) => {
+        stage.classList.toggle("is-active", index + 1 === activeStage);
+        stage.classList.toggle("is-complete", index + 1 < activeStage);
+      });
+    };
+    const scheduleProgressUpdate = () => {
+      if (!progressFrame) progressFrame = window.requestAnimationFrame(updateProgress);
+    };
+    window.addEventListener("scroll", scheduleProgressUpdate, { passive: true });
+    window.addEventListener("resize", scheduleProgressUpdate);
+    updateProgress();
   }
 }

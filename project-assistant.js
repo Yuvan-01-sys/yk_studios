@@ -6,10 +6,9 @@ const projectChoices = [
 ];
 
 const budgetChoices = [
-  "Below ₹1,000",
-  "₹1,000–₹3,000",
-  "₹3,000–₹5,000",
-  "Above ₹5,000",
+  "Below ₹500",
+  "₹500–₹1,000",
+  "Above ₹1,000",
   "Not Sure Yet",
 ];
 

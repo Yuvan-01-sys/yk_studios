@@ -76,7 +76,7 @@ process-journey {
   z-index: 0;
   top: 22px;
   left: 10%;
-  height: 2px;
+  height: 1px;
   content: "";
   pointer-events: none;
 }
@@ -974,7 +974,7 @@ process-journey {
   .process-stages::after {
     top: 22px;
     left: 22px;
-    width: 2px;
+    width: 1px;
     height: auto;
     right: auto;
     bottom: 22px;
