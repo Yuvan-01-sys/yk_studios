@@ -43,9 +43,9 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
   <link rel="preload" href="/site-multipage.css" as="style">
   <link rel="stylesheet" href="/site-multipage.css" media="print" data-deferred-stylesheet>
   <noscript><link rel="stylesheet" href="/site-multipage.css"></noscript>
-  <link rel="preload" href="/site-interactive.css" as="style">
-  <link rel="stylesheet" href="/site-interactive.css" media="print" data-deferred-stylesheet>
-  <noscript><link rel="stylesheet" href="/site-interactive.css"></noscript>
+  <link rel="preload" href="/site-interactive.css?v=slide-navigation-1" as="style">
+  <link rel="stylesheet" href="/site-interactive.css?v=slide-navigation-1" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site-interactive.css?v=slide-navigation-1"></noscript>
   <script src="/site-app.js" defer></script>
   <script src="/project-assistant.js" defer></script>
   <script type="module" src="/assets/presentation-viewer.bundle.js"></script>
@@ -69,15 +69,20 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
       <div class="content-wrap"><section class="work pres" id="presentations">
  <div class="wrap">
   <h2>My Presentation Work</h2>
-  <p class="lead">Explore each presentation in a smooth flipbook, then download the original PDF whenever you need it.</p>
+  <p class="lead">Browse each presentation here with the slide controls, or open the flipbook and download the original PDF whenever you need it.</p>
   <div class="decks">
    <article class="pcard deck" aria-label="The Future of Sustainable Fashion presentation">
     <div class="pv">
      <button class="presentation-cover" type="button" data-pdf-cover data-open-presentation data-pdf="/assets/future-fashion.pdf" data-title="The Future of Sustainable Fashion" aria-label="Open The Future of Sustainable Fashion in the flipbook viewer">
       <canvas data-cover-pdf="/assets/future-fashion.pdf" aria-hidden="true"></canvas>
       <span class="presentation-cover-status" data-cover-status role="status" aria-live="polite">Preparing cover preview…</span>
-      <span class="presentation-cover-overlay"><span>Original PDF cover</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
+      <span class="presentation-cover-overlay"><span data-presentation-slide-label>Cover preview</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
      </button>
+     <div class="presentation-slide-controls" data-presentation-slide-controls role="group" aria-label="The Future of Sustainable Fashion slides">
+      <button class="presentation-slide-button" type="button" data-slide-previous aria-label="Previous slide" disabled><span aria-hidden="true">‹</span> Previous</button>
+      <span class="presentation-slide-count" data-slide-count aria-live="polite">Loading slides…</span>
+      <button class="presentation-slide-button" type="button" data-slide-next aria-label="Next slide" disabled>Next <span aria-hidden="true">›</span></button>
+     </div>
     </div>
     <div class="info">
      <span class="kicker">Business presentation</span>
@@ -96,8 +101,13 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
     <button class="presentation-cover" type="button" data-pdf-cover data-open-presentation data-pdf="/assets/financial-accounting-report.pdf" data-title="Financial Statement Analysis: Samsung Electronics" aria-label="Open Financial Statement Analysis in the flipbook viewer">
      <canvas data-cover-pdf="/assets/financial-accounting-report.pdf" aria-hidden="true"></canvas>
      <span class="presentation-cover-status" data-cover-status role="status" aria-live="polite">Preparing cover preview…</span>
-     <span class="presentation-cover-overlay"><span>Original PDF cover</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
+     <span class="presentation-cover-overlay"><span data-presentation-slide-label>Cover preview</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
     </button>
+    <div class="presentation-slide-controls" data-presentation-slide-controls role="group" aria-label="Financial Statement Analysis slides">
+     <button class="presentation-slide-button" type="button" data-slide-previous aria-label="Previous slide" disabled><span aria-hidden="true">‹</span> Previous</button>
+     <span class="presentation-slide-count" data-slide-count aria-live="polite">Loading slides…</span>
+     <button class="presentation-slide-button" type="button" data-slide-next aria-label="Next slide" disabled>Next <span aria-hidden="true">›</span></button>
+    </div>
    </div>
    <div class="info">
     <span class="kicker">Financial analysis</span>

@@ -33,6 +33,7 @@ let activePdfUrl = "";
 let pageFlip = null;
 let currentZoom = 100;
 let thumbnailObserver = null;
+const inlinePreviewStates = new WeakMap();
 
 function getPdfDocument(url) {
   if (!pdfLoadingTasks.has(url)) {
@@ -89,17 +90,82 @@ function renderCover(button) {
   status.hidden = false;
 
   getPdfDocument(canvas.dataset.coverPdf)
-    .then((pdf) => renderPage(pdf, 0, canvas, 900, 520, 1.5))
-    .then(() => {
+    .then(async (pdf) => {
+      await renderPage(pdf, 0, canvas, 900, 520, 1.5);
+      return pdf.numPages;
+    })
+    .then((totalPages) => {
       button.dataset.coverState = "ready";
       status.hidden = true;
+      const state = inlinePreviewStates.get(button);
+      if (!state) return;
+      state.totalPages = totalPages;
+      state.count.textContent = `Slide 1 of ${totalPages}`;
+      state.slideLabel.textContent = "Cover preview";
+      updateInlinePreviewControls(state);
     })
     .catch(() => {
       button.dataset.coverState = "error";
       status.textContent = "Cover preview unavailable · open the PDF below";
       status.hidden = false;
+      const state = inlinePreviewStates.get(button);
+      if (state) state.count.textContent = "Slide preview unavailable";
     });
 }
+
+function updateInlinePreviewControls(state) {
+  const hasPages = state.totalPages > 0;
+  state.previous.disabled = state.isRendering || !hasPages || state.currentPage === 0;
+  state.next.disabled = state.isRendering || !hasPages || state.currentPage >= state.totalPages - 1;
+}
+
+async function renderInlinePreviewPage(state, pageIndex) {
+  if (state.isRendering || pageIndex < 0 || pageIndex >= state.totalPages) return;
+
+  state.isRendering = true;
+  state.count.textContent = `Loading slide ${pageIndex + 1}…`;
+  updateInlinePreviewControls(state);
+
+  try {
+    const pdf = await getPdfDocument(state.pdfUrl);
+    await renderPage(pdf, pageIndex, state.canvas, 900, 520, 1.5);
+    state.currentPage = pageIndex;
+    state.count.textContent = `Slide ${pageIndex + 1} of ${state.totalPages}`;
+    state.slideLabel.textContent = pageIndex === 0 ? "Cover preview" : `Slide ${pageIndex + 1}`;
+  } catch {
+    state.count.textContent = `Could not load slide ${pageIndex + 1}`;
+  } finally {
+    state.isRendering = false;
+    updateInlinePreviewControls(state);
+  }
+}
+
+document.querySelectorAll("[data-presentation-slide-controls]").forEach((controls) => {
+  const deck = controls.closest(".deck");
+  const cover = deck?.querySelector(".presentation-cover[data-pdf-cover]");
+  const canvas = cover?.querySelector("canvas[data-cover-pdf]");
+  const previous = controls.querySelector("[data-slide-previous]");
+  const next = controls.querySelector("[data-slide-next]");
+  const count = controls.querySelector("[data-slide-count]");
+  const slideLabel = cover?.querySelector("[data-presentation-slide-label]");
+  if (!cover || !canvas || !previous || !next || !count || !slideLabel) return;
+
+  const state = {
+    pdfUrl: canvas.dataset.coverPdf,
+    canvas,
+    currentPage: 0,
+    totalPages: 0,
+    isRendering: false,
+    previous,
+    next,
+    count,
+    slideLabel,
+  };
+  inlinePreviewStates.set(cover, state);
+  updateInlinePreviewControls(state);
+  previous.addEventListener("click", () => renderInlinePreviewPage(state, state.currentPage - 1));
+  next.addEventListener("click", () => renderInlinePreviewPage(state, state.currentPage + 1));
+});
 
 const coverObserver = "IntersectionObserver" in window
   ? new IntersectionObserver((entries) => {
