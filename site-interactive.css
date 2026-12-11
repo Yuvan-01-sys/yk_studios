@@ -645,6 +645,62 @@ process-journey {
   background: var(--accent);
 }
 
+.presentation-slide-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.presentation-slide-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 700 .82rem/1.2 var(--sans);
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.presentation-slide-button:first-child {
+  justify-self: start;
+}
+
+.presentation-slide-button:last-child {
+  justify-self: end;
+}
+
+.presentation-slide-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  background: var(--paper);
+}
+
+.presentation-slide-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.presentation-slide-button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.presentation-slide-count {
+  color: var(--muted);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .flipbook-dialog {
   position: fixed;
   inset: 16px;

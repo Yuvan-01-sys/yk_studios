@@ -16,7 +16,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--s
 .nav-wrap,.content-wrap,.footer-wrap{width:min(1160px,calc(100% - 48px));margin:auto}
 .nav-wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .wordmark{font:800 1.1rem var(--sans);letter-spacing:-.055em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
-.brand-logo{display:block;width:38px;height:38px;object-fit:cover;border-radius:50%}
+.brand-logo{display:block;flex:0 0 56px;width:56px;height:56px;object-fit:contain;object-position:center;border-radius:50%;background:#000}
 .primary-nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
 .primary-nav a,.page-menu summary{display:flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700;text-decoration:none;color:var(--muted)}
 .nav-actions{display:flex;align-items:center;gap:12px}
@@ -43,9 +43,9 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
   <link rel="preload" href="/site-multipage.css" as="style">
   <link rel="stylesheet" href="/site-multipage.css" media="print" data-deferred-stylesheet>
   <noscript><link rel="stylesheet" href="/site-multipage.css"></noscript>
-  <link rel="preload" href="/site-interactive.css" as="style">
-  <link rel="stylesheet" href="/site-interactive.css" media="print" data-deferred-stylesheet>
-  <noscript><link rel="stylesheet" href="/site-interactive.css"></noscript>
+  <link rel="preload" href="/site-interactive.css?v=slide-navigation-1" as="style">
+  <link rel="stylesheet" href="/site-interactive.css?v=slide-navigation-1" media="print" data-deferred-stylesheet>
+  <noscript><link rel="stylesheet" href="/site-interactive.css?v=slide-navigation-1"></noscript>
   <script src="/site-app.js" defer></script>
   <script src="/project-assistant.js" defer></script>
   <script type="module" src="/assets/presentation-viewer.bundle.js"></script>
@@ -54,7 +54,7 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
   <div class="page-shell">
     <header class="site-header">
       <div class="nav-wrap">
-        <a class="wordmark" href="/" aria-label="YK Studios home"><img class="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-12-06%20121733-7DKm9BCiljWCwG910lRXTEI4LK54zn.png" alt="YK Studios logo" width="38" height="38"><span>yk_studios</span></a>
+        <a class="wordmark" href="/" aria-label="YK Studios home"><img class="brand-logo" src="/assets/stellar-yk-orbital-emblem.png" alt="YK Studios orbital emblem" width="56" height="56"><span>yk_studios</span></a>
         <nav class="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about.html">About</a><a href="/presentations.html" aria-current="page">Presentations</a><a href="/work.html">Video Work</a><a href="/services.html">Services & Contact</a></nav>
         <div class="nav-actions">
           <a class="btn small" href="/services.html#contact">Book a service</a>
@@ -69,15 +69,20 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
       <div class="content-wrap"><section class="work pres" id="presentations">
  <div class="wrap">
   <h2>My Presentation Work</h2>
-  <p class="lead">Explore each presentation in a smooth flipbook, then download the original PDF whenever you need it.</p>
+  <p class="lead">Browse each presentation here with the slide controls, or open the flipbook and download the original PDF whenever you need it.</p>
   <div class="decks">
    <article class="pcard deck" aria-label="The Future of Sustainable Fashion presentation">
     <div class="pv">
      <button class="presentation-cover" type="button" data-pdf-cover data-open-presentation data-pdf="/assets/future-fashion.pdf" data-title="The Future of Sustainable Fashion" aria-label="Open The Future of Sustainable Fashion in the flipbook viewer">
       <canvas data-cover-pdf="/assets/future-fashion.pdf" aria-hidden="true"></canvas>
       <span class="presentation-cover-status" data-cover-status role="status" aria-live="polite">Preparing cover preview…</span>
-      <span class="presentation-cover-overlay"><span>Original PDF cover</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
+      <span class="presentation-cover-overlay"><span data-presentation-slide-label>Cover preview</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
      </button>
+     <div class="presentation-slide-controls" data-presentation-slide-controls role="group" aria-label="The Future of Sustainable Fashion slides">
+      <button class="presentation-slide-button" type="button" data-slide-previous aria-label="Previous slide" disabled><span aria-hidden="true">‹</span> Previous</button>
+      <span class="presentation-slide-count" data-slide-count aria-live="polite">Loading slides…</span>
+      <button class="presentation-slide-button" type="button" data-slide-next aria-label="Next slide" disabled>Next <span aria-hidden="true">›</span></button>
+     </div>
     </div>
     <div class="info">
      <span class="kicker">Business presentation</span>
@@ -96,8 +101,13 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
     <button class="presentation-cover" type="button" data-pdf-cover data-open-presentation data-pdf="/assets/financial-accounting-report.pdf" data-title="Financial Statement Analysis: Samsung Electronics" aria-label="Open Financial Statement Analysis in the flipbook viewer">
      <canvas data-cover-pdf="/assets/financial-accounting-report.pdf" aria-hidden="true"></canvas>
      <span class="presentation-cover-status" data-cover-status role="status" aria-live="polite">Preparing cover preview…</span>
-     <span class="presentation-cover-overlay"><span>Original PDF cover</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
+     <span class="presentation-cover-overlay"><span data-presentation-slide-label>Cover preview</span><span>Open flipbook <span aria-hidden="true">↗</span></span></span>
     </button>
+    <div class="presentation-slide-controls" data-presentation-slide-controls role="group" aria-label="Financial Statement Analysis slides">
+     <button class="presentation-slide-button" type="button" data-slide-previous aria-label="Previous slide" disabled><span aria-hidden="true">‹</span> Previous</button>
+     <span class="presentation-slide-count" data-slide-count aria-live="polite">Loading slides…</span>
+     <button class="presentation-slide-button" type="button" data-slide-next aria-label="Next slide" disabled>Next <span aria-hidden="true">›</span></button>
+    </div>
    </div>
    <div class="info">
     <span class="kicker">Financial analysis</span>
@@ -124,7 +134,7 @@ h2{font-size:clamp(2rem,4.4vw,3.5rem)}
 </nav>
     <footer class="site-footer">
   <div class="footer-wrap">
-    <a class="wordmark" href="/" aria-label="YK Studios home"><img class="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-12-06%20121733-7DKm9BCiljWCwG910lRXTEI4LK54zn.png" alt="YK Studios logo" width="38" height="38"><span>yk_studios</span></a>
+    <a class="wordmark" href="/" aria-label="YK Studios home"><img class="brand-logo" src="/assets/stellar-yk-orbital-emblem.png" alt="YK Studios orbital emblem" width="56" height="56"><span>yk_studios</span></a>
     <div class="footer-meta">Video editing &amp; presentation design · Hyderabad</div>
     <nav class="socials" aria-label="Social and contact links"><a class="social-icon" href="https://www.instagram.com/yuvan_k__/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram @yuvan_k__" title="Instagram @yuvan_k__"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a class="social-icon" href="https://www.linkedin.com/in/yuvan-kolli-276300423/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn yuvan-kolli-276300423" title="LinkedIn yuvan-kolli-276300423"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a><a href="https://wa.me/918878672999" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
     <div class="footer-copy">© 2026 YK Studios. Made by Yuvan Kolli.</div>
