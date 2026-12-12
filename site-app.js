@@ -1,3 +1,20 @@
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const pageRefreshSplash = document.createElement("div");
+  pageRefreshSplash.className = "page-refresh-splash";
+  pageRefreshSplash.setAttribute("aria-hidden", "true");
+  pageRefreshSplash.style.cssText = "position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#f3f0e9;pointer-events:none;";
+
+  const pageRefreshLogo = document.createElement("img");
+  pageRefreshLogo.src = "/assets/stellar-yk-orbital-emblem.png";
+  pageRefreshLogo.alt = "";
+  pageRefreshLogo.width = 144;
+  pageRefreshLogo.height = 144;
+  pageRefreshLogo.style.cssText = "display:block;width:clamp(104px,18vw,144px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;background:#000;box-shadow:0 18px 48px rgba(37,41,35,.18);";
+  pageRefreshSplash.append(pageRefreshLogo);
+  document.body.append(pageRefreshSplash);
+  window.setTimeout(() => pageRefreshSplash.remove(), 1100);
+}
+
 document.querySelectorAll("link[data-deferred-stylesheet]").forEach((stylesheet) => {
   const enableStylesheet = () => {
     stylesheet.media = "all";
