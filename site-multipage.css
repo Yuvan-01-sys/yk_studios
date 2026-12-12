@@ -7,7 +7,7 @@
 }
 
 .site-header .primary-nav a[aria-current="page"] {
-  color: var(--panel);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 7px;
