@@ -139,8 +139,8 @@ process-journey {
   text-wrap: balance;
 }
 
-.home-hero .home-copy h1 em {
-  color: var(--accent);
+#home-hero .home-copy h1 em {
+  color: var(--panel);
 }
 
 .home-contact-whatsapp {
